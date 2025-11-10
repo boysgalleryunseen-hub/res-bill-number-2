@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="pazhamporiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff9c4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffd54f;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#f5f5f5"/>
+  <ellipse cx="200" cy="150" rx="100" ry="40" fill="url(#pazhamporiGrad)" stroke="#ffa726" stroke-width="3"/>
+  <ellipse cx="200" cy="150" rx="85" ry="35" fill="#fff9c4"/>
+  <path d="M 120 150 Q 200 130 280 150" stroke="#ffa726" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 120 150 Q 200 170 280 150" stroke="#ffa726" stroke-width="2" fill="none" opacity="0.6"/>
+  <text x="200" y="250" font-family="Arial, sans-serif" font-size="24" fill="#333" text-anchor="middle" font-weight="bold">Pazhampori</text>
+</svg>
+

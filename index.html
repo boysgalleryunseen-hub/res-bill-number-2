@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Restaurant Menu & Billing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Restaurant Menu</h1>
+        <div class="header-buttons">
+            <button id="manageBtn" class="btn btn-secondary">Manage</button>
+            <button id="salesReportBtn" class="btn btn-secondary">Sales Report</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Menu Grid -->
+        <section id="menuSection" class="menu-section">
+            <h2>Our Menu</h2>
+            <div id="menuGrid" class="menu-grid">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Sidebar -->
+        <aside id="cartSidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Cart</h2>
+                <button id="closeCartBtn" class="close-btn">&times;</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be dynamically loaded here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: ₹<span id="cartTotal">0</span></strong>
+                </div>
+                <div class="cart-actions">
+                    <button id="clearCartBtn" class="btn btn-danger">Clear Cart</button>
+                    <button id="printBillBtn" class="btn btn-primary">Print Bill</button>
+                    <button id="payNowBtn" class="btn btn-success">Pay Now</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Cart Toggle Button (for mobile) -->
+        <button id="cartToggleBtn" class="cart-toggle-btn">
+            <span>Cart</span>
+            <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Scan to Pay</h2>
+            <div class="qr-code-container">
+                <img id="qrCodeImage" src="images/qr-code.png" alt="QR Code" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23f0f0f0\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23999\'%3EQR Code%3C/text%3E%3C/svg%3E'">
+            </div>
+            <p>Total Amount: ₹<span id="qrTotalAmount">0</span></p>
+            <button id="confirmPaymentBtn" class="btn btn-success">Confirm Payment</button>
+        </div>
+    </div>
+
+    <!-- Manage Menu Modal -->
+    <div id="manageModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-modal">&times;</span>
+            <h2>Manage Menu</h2>
+            <div class="manage-section">
+                <div class="add-item-form">
+                    <h3>Add New Item</h3>
+                    <form id="addItemForm">
+                        <input type="text" id="itemName" placeholder="Item Name" required>
+                        <input type="number" id="itemPrice" placeholder="Price (₹)" min="0" step="0.01" required>
+                        <input type="text" id="itemImage" placeholder="Image path (e.g., images/item.jpg)" required>
+                        <button type="submit" class="btn btn-primary">Add Item</button>
+                    </form>
+                </div>
+                <div class="menu-items-list">
+                    <h3>Menu Items</h3>
+                    <div id="manageMenuList" class="manage-menu-list">
+                        <!-- Menu items for management will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Report Modal -->
+    <div id="salesReportModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-modal">&times;</span>
+            <h2>Monthly Sales Report</h2>
+            <div class="report-filters">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate">
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate">
+                <button id="generateReportBtn" class="btn btn-primary">Generate Report</button>
+            </div>
+            <div id="salesReportContent" class="sales-report-content">
+                <!-- Sales report will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Bill Section (hidden, only for printing) -->
+    <div id="printBill" class="print-bill">
+        <div class="bill-header">
+            <h2>Restaurant Bill</h2>
+            <p>Date: <span id="billDate"></span></p>
+        </div>
+        <table class="bill-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="billItems">
+                <!-- Bill items will be populated here -->
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>Total Amount:</strong></td>
+                    <td><strong>₹<span id="billTotal">0</span></strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        <div class="bill-footer">
+            <p>Thank you for your visit!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
